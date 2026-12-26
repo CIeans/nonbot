@@ -1,0 +1,6 @@
+discord.py
+anthropic
+aiohttp
+Pillow
+yt-dlp
+curl_cffi

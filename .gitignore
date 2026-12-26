@@ -1,0 +1,15 @@
+# secrets and local data: never commit
+.env
+*cookies*.txt
+regexbot.db
+regexbot.before-*.py
+attachments/
+activity/
+cmdlogs/
+downloads/
+ai/*
+!ai/personality.example.txt
+*.log
+role_*_members.txt
+__pycache__/
+*.exe

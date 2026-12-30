@@ -1,6 +1,6 @@
 # nonbot
 
-A Discord moderation and utility bot for a friend group's server, with an AI chat character ("Yuki") built on the Claude API. About 4,600 lines of Python (discord.py).
+A Discord moderation and utility bot for a friend group's server, with an AI chat character ("Yuki") built on the Claude API. About 5,200 lines of Python (discord.py). The bot is `regexbot.py`; the AI character lives in `yuki.py`, which `regexbot.py` loads at startup.
 
 > **Portfolio piece, not a product.** I'm only putting this here to document the project for my portfolio. It was built for one friend group's server, it isn't maintained for anyone else, and I don't expect anyone to actually run it. There's no support, and this snapshot lags behind the copy I run.
 
@@ -30,6 +30,7 @@ What I learned from it is how to scope, direct, test and review work done by an 
 **AI character (Claude API)**
 - Replies when pinged, replied to, or named; per-person memory and a closeness score that gates what she shares.
 - Model routing (Claude Sonnet for longer or closer conversations, Haiku for everyday chat), prompt caching, hourly and per-user caps, and a console cost readout per reply.
+- Anti-repetition layer: tracks words, openers and emoticons she has been overusing and steers both models away from them, plus a cheap code-side cleanup of filler habits.
 - Structured JSON output (reply, memory updates, mood, optional reaction gif) and image input.
 - Optional feeds of the owner's own phone and PC activity, screened first by a local Ollama model so passwords, locations and other people's messages never reach the AI.
 

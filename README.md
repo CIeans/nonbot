@@ -15,6 +15,25 @@ This is an **agentic AI project**. The code was written by Claude (Anthropic's A
 
 What I learned from it is how to scope, direct, test and review work done by an AI agent over a few weeks of iteration, not how to hand-write every line.
 
+## Development timeline
+
+Built over December 2026, mostly in full-day sessions. The repo is a single snapshot, so this section stands in for the commit history.
+
+Development ran alongside live use: the bot ran 24/7 in active servers, and I tuned it through periods of heavy use, often several changes a day. The table covers the main milestones.
+
+| Date | What changed and why |
+|---|---|
+| Dec 1 | First version: regex word filter that deletes matching messages. |
+| Dec 2–6 | Full server logger (edits, deletes with re-posted attachments, roles, voice). Auto-role on join. After the bot joined more servers, added a privacy rule: each server's logs stay in that server. |
+| Dec 5–12 | Moderation rework from real incidents: replaced per-user exemptions with a filter-immune role and added `/speak` with flagged-text auto-delete. |
+| Dec 18 | `/download` for TikTok and X links (yt-dlp, Chrome impersonation, cookie handling). Silent purge command for mods. |
+| Dec 22–23 | Planned the AI character on a local Ollama model, then moved it to the Claude API (Haiku). Built per-person memory, a closeness score that gates what she shares, structured JSON output, and a local model that screens personal data out of the phone and PC activity feeds before the AI sees them. |
+| Dec 23–24 | Switched to Sonnet because Haiku replies came out long and stiff. Added prompt caching, hourly caps and a per-reply cost readout (about 0.6¢ a reply). |
+| Dec 25 | Hybrid routing: Sonnet for close users, Haiku for everyone else, to cut cost without losing quality where it mattered. |
+| Dec 26 | Ran an overnight replay lab: 38 real messages, several prompt variants, a hard $3 API budget ($0.75 spent). Measured repetition and filler habits, then shipped an anti-repetition layer and code-side cleanup. |
+| Dec 26 | Debugged 5–17 s reply stalls with per-step timing logs. The cause was a slow first library import blocking the event loop after each restart; fixed by preloading it. Moved the AI code into its own module, turned on SQLite WAL. |
+| Dec 27–30 | Tuning from live use: follow-up context for short replies, reply-to-reply handling, owner commands for locks and cooldowns. Published this sanitized copy. |
+
 ## Features
 
 **Moderation**
